@@ -5,26 +5,36 @@
 #include "util.h"
 
 using namespace std;
-std::string convToLower(std::string src)
-{
+std::string convToLower(std::string src) {
     std::transform(src.begin(), src.end(), src.begin(), ::tolower);
     return src;
 }
 
 /** Complete the code to convert a string containing a rawWord
     to a set of words based on the criteria given in the assignment **/
-std::set<std::string> parseStringToWords(string rawWords)
-{
+std::set<std::string> parseStringToWords(string rawWords){
+    std::set<std::string> words;
+    std::string clean;
+    int length = rawWords.length();
 
+    for(int i = 0; i < length; i++) {
+        char current = rawWords[i];
+        if(std::isalnum(current)) {
+            clean += current;
+        }
+        else {
+            if(clean.size() >= 2) {
+                words.insert(clean);
+            }
+            clean.clear();
+        }
+    }
 
+    if(clean.size() >= 2) {
+        words.insert(clean);
+    }
 
-
-
-
-
-
-
-
+    return words;
 }
 
 /**************************************************

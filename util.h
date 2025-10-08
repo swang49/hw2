@@ -13,22 +13,38 @@
 template <typename T>
 std::set<T> setIntersection(std::set<T>& s1, std::set<T>& s2)
 {
+  std::set<T> x;
 
+  if(s1.size() <= s2.size()) {
+    typename std::set<T>::iterator it;
+    for(it = s1.begin(); it != s1.end(); it++) {
+      if(s2.find(*it) != s2.end()) {
+        x.insert(*it);
+      }
+    }
+  }
+  else {
+    typename std::set<T>::iterator it;
+    for(it = s2.begin(); it != s2.end(); it++) {
+      if(s1.find(*it) != s1.end()) {
+        x.insert(*it);
+      }
+    }
+  }
 
-
-
-
+  return x;
 }
 template <typename T>
 std::set<T> setUnion(std::set<T>& s1, std::set<T>& s2)
 {
+  std::set<T> y = s1;
+  typename std::set<T>::iterator it;
+  for(it = s2.begin(); it != s2.end(); it++) {
+    y.insert(*it);
+  }
 
-
-
-
-
+  return y;
 }
-
 /***********************************************/
 /* Prototypes of functions defined in util.cpp */
 /***********************************************/
